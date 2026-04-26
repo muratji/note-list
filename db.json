@@ -1,0 +1,52 @@
+{
+  "todos": [
+    {
+      "todoText": "Prepare the exam",
+      "completed": false,
+      "important": false,
+      "id": 13
+    },
+    {
+      "todoText": "Read a C++ book",
+      "completed": false,
+      "important": false,
+      "id": 12
+    },
+    {
+      "todoText": "Clean car",
+      "completed": false,
+      "important": false,
+      "id": 11
+    },
+    {
+      "id": 3,
+      "todoText": "Wash clothes",
+      "completed": true,
+      "important": false
+    },
+    {
+      "id": 5,
+      "todoText": "Take out garbage",
+      "completed": true,
+      "important": true
+    },
+    {
+      "id": 7,
+      "todoText": "Wash dishes fast",
+      "completed": true,
+      "important": false
+    },
+    {
+      "id": 9,
+      "todoText": "Do expense report",
+      "completed": false,
+      "important": true
+    },
+    {
+      "id": 10,
+      "todoText": "Walk the dog",
+      "completed": false,
+      "important": true
+    }
+  ]
+}
