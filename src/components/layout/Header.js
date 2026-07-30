@@ -1,4 +1,9 @@
-const Header = ({ darkTheme, toggleTheme }) => {
+import {useContext} from "react";
+import { ThemeContext } from "../../contexts/ThemeContext";
+
+const Header = ({ layoutVersion }) => {
+
+  const { darkTheme, toggleTheme } = useContext(ThemeContext);
   return (
     <header>
       <h2>To-do List</h2>
@@ -18,6 +23,7 @@ const Header = ({ darkTheme, toggleTheme }) => {
           <i className="fas fa-sun"></i>
           <span className="ball"></span>
         </label>
+        <span>{layoutVersion}</span>
       </span>
     </header>
   );
