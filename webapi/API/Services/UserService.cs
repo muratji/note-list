@@ -9,7 +9,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace API.Services;
 
-public class UserService
+public class UserService : IUserService
 {
     private readonly IConfiguration _configuration;
     private readonly ILogger<UserService> _logger;
@@ -24,7 +24,7 @@ public class UserService
     public async Task<AuthResponseDto> RegisterAsync(RegisterUserDto registerUserDto)
     {
         
-        if (await _dbContext.Users.AnyAsync(u => u.Username == "murat"))
+        if (await _dbContext.Users.AnyAsync(u => u.Username == registerUserDto.Username))
         {
             throw new ArgumentException("Username already exists");
         }
@@ -94,7 +94,7 @@ public class UserService
         return BCrypt.Net.BCrypt.Verify(password, hash);
     }
 
-    private string GenerateJwtToken(User user)
+    public string GenerateJwtToken(User user)
     {
         var jwtSettings = _configuration.GetSection("JwtSettings");
         var key = Encoding.ASCII.GetBytes(jwtSettings["Key"]!);

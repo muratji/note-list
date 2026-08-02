@@ -1,5 +1,6 @@
 using API;
 using API.Data;
+using API.Endpoints.Notes;
 using API.Extensions;
 using API.Reporsitories;
 using API.Services;
@@ -11,16 +12,19 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-builder.Services.AddEndpointsApiExplorer();
+// builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddControllers();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<INoteRepository, NoteRepository>();
 builder.Services.AddScoped<INoteService, NoteService>();
-builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<IUserService, UserService>();
 
 var app = builder.Build();
+
+app.MapControllers();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -31,10 +35,11 @@ if (app.Environment.IsDevelopment())
 }
 
 
+
 // app.MapEndpoints();
-GetNotesByUserIdEndpoint.MapEndpoint(app);
-Register.MapEndpoint(app);
-Login.MapEndpoint(app);
+// GetNotesByUserIdEndpoint.MapEndpoint(app);
+// Register.MapEndpoint(app);
+// Login.MapEndpoint(app);
 app.UseHttpsRedirection();
 
 /*
